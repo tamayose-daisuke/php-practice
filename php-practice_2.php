@@ -20,35 +20,35 @@ for ($i = 1; $i <= 100; $i++) {
 //問題1
 $personalInfos = [
     [
-        'name' => 'Aさん',
-        'mail' => 'aaa@mail.com',
-        'tel'  => '09011112222'
+        "name" => "Aさん",
+        "mail" => "aaa@mail.com",
+        "tel"  => "09011112222"
     ],
     [
-        'name' => 'Bさん',
-        'mail' => 'bbb@mail.com',
-        'tel'  => '08033334444'
+        "name" => "Bさん",
+        "mail" => "bbb@mail.com",
+        "tel"  => "08033334444"
     ],
     [
-        'name' => 'Cさん',
-        'mail' => 'ccc@mail.com',
-        'tel'  => '09055556666'
+        "name" => "Cさん",
+        "mail" => "ccc@mail.com",
+        "tel"  => "09055556666"
     ],
 ];
-echo $personalInfos[1]['name']."の電話番号は".$personalInfos[1]['tel']. "です。";
+echo $personalInfos[1]["name"]."の電話番号は".$personalInfos[1]["tel"]. "です。";
 
 // 問題2
 
 $i = 1;
 foreach ($personalInfos as $info) {
-echo "{$i}番目の{$info['name']}の電話番号は{$info['tel']}です。\n";
-$i++;
+  echo $i."番目の".$info["name"]."の電話番号は".$info["tel"]."です。\n";
+  $i++;
 }
 
 //問題3
 $ageList = [25, 30, 18];
 foreach ($personalInfos as $index => $info) {
-    $personalInfos[$index]['age'] = $ageList[$index];
+  $personalInfos[$index]["age"] = $ageList[$index];
 }
 var_dump($personalInfos);
 
@@ -66,10 +66,10 @@ class Student
 
     public function attend()
     {
-        echo '授業に出席しました。';
+        echo "授業に出席しました。";
     }
 }
-$yamada = new Student(120, '山田');
+$yamada = new Student(120, "山田");
 
 
 echo "学籍番号{$yamada->studentId}番の生徒は{$yamada->studentName}です。";
@@ -87,22 +87,22 @@ echo "学籍番号{$yamada->studentId}番の生徒は{$yamada->studentName}で�
 
     public function attend($lang)
     {
-        echo $this->studentName.'は' . $lang . 'の授業に参加しました。学籍番号：' . $this->studentId ;
+        echo $this->studentName."は" . $lang . "の授業に参加しました。学籍番号：" . $this->studentId ;
     }
 }
-$yamada = new Student(120, '山田');
-$yamada->attend('PHP');
+$yamada = new Student(120, "山田");
+$yamada->attend("PHP");
 
 // Q5 定義済みクラス
 //問題1
 $date = new DateTime;
-echo $date -> format('Y-m-d');
+echo $date -> format("Y-m-d");
 
 //問題2
 $date = new DateTime;
-$enddate = new DateTime('1992-04-25');
+$enddate = new DateTime("1992-04-25");
 $todalday = $date->diff($enddate);
 
-echo 'あの日から'. $todalday->days .'日経過しました。';
+echo "あの日から". $todalday->days ."日経過しました。";
 
 ?>
